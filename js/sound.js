@@ -1,9 +1,9 @@
-/* Sound for the whole site: one short, soft pop, and nothing else. No held notes, no
-   chords, no echo; scrolling is silent. Sound is ON by default, but browsers stay
-   silent until the visitor's first click, tap or key press. */
+/* Sound for the whole site: one crisp, clean button click, only when something is
+   pressed. Scrolling, dragging and new sections are silent. Sound is ON by default, but
+   browsers stay silent until the visitor's first click, tap or key press. */
 (function () {
   const AC = window.AudioContext || window.webkitAudioContext;
-  let ctx, out;
+  let ctx, out, snap;
   let on = true;
   try { on = localStorage.getItem('sound') !== 'off'; } catch (e) {}
 
@@ -11,18 +11,22 @@
     if (ctx || !AC) return;
     ctx = new AC();
     out = ctx.createGain(); out.gain.value = 0.6; out.connect(ctx.destination);
+    /* the click, drawn once: a tiny snap, a glassy tap and a little body under it */
+    const sr = ctx.sampleRate, n = sr * 0.07 | 0; snap = ctx.createBuffer(1, n, sr);
+    const d = snap.getChannelData(0), P = Math.PI * 2; let a = 0, b = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr, w = Math.random() * 2 - 1; a += (w - a) * 0.45; b += (a - b) * 0.12;
+      d[i] = Math.min(1, t / 0.0006) * ((a - b) * 0.55 * Math.exp(-t / 0.0022) + Math.sin(P * 1850 * t) * 0.34 * Math.exp(-t / 0.0050) + Math.sin(P * 410 * t) * 0.30 * Math.exp(-t / 0.0095)) * Math.min(1, (n - i) / (sr * 0.01));
+    }
   }
   const ready = () => on && ctx && ctx.state === 'running';
 
-  /* the pop: a round drop in pitch, over in about a fifth of a second */
   let last = -9;
-  function pop(f, vol, gap = 0.08) {
+  function click(rate, vol) {
     if (!ready()) return;
-    const t = ctx.currentTime + 0.01; if (t - last < gap) return; last = t;
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.55, t + 0.09);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.setTargetAtTime(0, t + 0.014, 0.035);
-    o.connect(g).connect(out); o.start(t); o.stop(t + 0.35);
+    const t = ctx.currentTime; if (t - last < 0.05) return; last = t;
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = snap; s.playbackRate.value = rate; g.gain.value = vol;
+    s.connect(g).connect(out); s.start();
   }
 
   const Sound = {
@@ -30,14 +34,14 @@
     get live() { return !!ready(); },
     /* dragging is silent */
     tick() {},
-    /* a new section: the same pop, fainter */
-    whoop() { pop(300, 0.09, 0.9); },
+    /* a new section is silent */
+    whoop() {},
     /* a button */
-    thock() { pop(380, 0.16); },
+    thock() { click(1, 0.5); },
     /* a choice made or undone */
-    flip(up) { pop(up ? 440 : 320, 0.16); },
+    flip(up) { click(up ? 1.14 : 0.9, 0.5); },
     /* the way in */
-    sweep() { pop(330, 0.22); },
+    sweep() { click(0.92, 0.65); },
     set(v) {
       on = v;
       try { localStorage.setItem('sound', v ? 'on' : 'off'); } catch (e) {}
