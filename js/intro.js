@@ -69,6 +69,12 @@
       };
     }
   }
+  /* no WebGL here: let the letters themselves fall */
+  if (!draw) {
+    const n = document.createElement('div'); n.className = 'letters'; n.setAttribute('aria-hidden', 'true');
+    ['Sujith', 'Balan'].forEach((w, i) => { const b = document.createElement('b'); [...w].forEach((ch, j) => { const s = document.createElement('span'); s.textContent = ch; s.style.cssText = `--d:${(0.1 + (i * 6 + j) * 0.08).toFixed(2)}s;--r:${(j * 47 + i * 31) % 70 - 35}deg`; b.append(s); }); n.append(b); });
+    cv.replaceWith(n);
+  }
   const loop = now => { if (done) return; if (draw) draw(now); requestAnimationFrame(loop); };
   Promise.race([document.fonts.load('700 40px Host', 'Sujith'), new Promise(r => setTimeout(r, 1500))]).then(() => { box.classList.add('go'); requestAnimationFrame(loop); });
 
