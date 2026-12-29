@@ -17,19 +17,19 @@
   function paint(t) {
     c.clearRect(0, 0, W, H);
     const x = W / 2, y = H / 2 - 32, R = Math.min(W * 0.4, (H - 110) * 0.44);
-    c.globalCompositeOperation = 'lighter';
+    c.globalCompositeOperation = 'source-over';
     for (const [w, al] of [[26, 0.05], [11, 0.1], [3, 0.34], [1.2, 0.9]]) {
       c.beginPath();
       for (let i = 0; i <= 200; i++) {
         const a = i / 200 * 6.2832, q = R * (1 + wave(a, t) * (1 + heat * 2.2)), b = a + t * 0.2;
         c[i ? 'lineTo' : 'moveTo'](x + Math.cos(b) * q, y + Math.sin(b) * q);
       }
-      c.lineWidth = w; c.strokeStyle = `rgba(255,${110 + heat * 60 | 0},40,${al * (0.7 + heat * 0.5)})`; c.stroke();
+      c.lineWidth = w; c.strokeStyle = `rgba(255,${90 - heat * 40 | 0},31,${al * (0.8 + heat * 0.4)})`; c.stroke();
     }
     for (const p of sparks) {
       const a = p.a + t * p.s * (1 + heat), q = R * (1 + wave(p.a, t) * (1 + heat * 2.2) + p.d * p.d * p.d * (0.34 + heat * 0.3) + p.d * 0.03), b = a + t * 0.2;
       const l = (0.35 + 0.65 * Math.abs(Math.sin(t * 1.6 + p.k))) * (1 - Math.abs(p.d) * 0.6), z = 0.6 + p.z * 1.7;
-      c.fillStyle = p.z > 0.86 ? `rgba(255,236,214,${l})` : `rgba(255,${105 + p.z * 90 | 0},${36 + p.z * 40 | 0},${l * 0.85})`;
+      c.fillStyle = p.z > 0.86 ? `rgba(60,14,0,${l})` : `rgba(255,${105 + p.z * 90 | 0},${36 + p.z * 40 | 0},${l * 0.85})`;
       c.fillRect(x + Math.cos(b) * q, y + Math.sin(b) * q, z, z);
     }
     c.globalCompositeOperation = 'source-over';
@@ -39,7 +39,7 @@
     for (let i = 0; i < n; i++) {
       const k = first + i, px = k * G - off + RW / 2, big = k % 10 === 0, mid = k % 5 === 0;
       const h = big ? 34 : mid ? 26 : 16, near = Math.max(0, 1 - Math.abs(px - RW / 2) / 90);
-      r.fillStyle = `rgba(255,${190 - near * 100 | 0},${160 - near * 120 | 0},${0.42 + near * 0.5})`;
+      r.fillStyle = `rgba(${near * 255 | 0},${near * 90 | 0},${near * 31 | 0},${0.35 + near * 0.6})`;
       r.fillRect(px, 78 - h - near * 10, 1.3, h + near * 10);
     }
     r.fillStyle = '#ff5a1f'; r.fillRect(RW / 2 - 1, 20, 2.5, 58);
@@ -50,7 +50,7 @@
     if (i === at && loud) return;
     at = i;
     cards.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-    what.textContent = cards[i].querySelector('b').textContent;
+    what.textContent = cards[i].dataset.what;
     from = val; goal = +cards[i].dataset.n; start = performance.now(); heat = 1; spin += 520;
     if (calm) { val = goal; say(val); paint(0); }
   }

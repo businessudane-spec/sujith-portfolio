@@ -40,11 +40,11 @@ window.Sculpture = function (gl) {
     gl_Position=vec4(s,0.,1.);
     float H=clamp(mix(h1,h2,M)+push*.55+flare*.25,0.,1.6),A=mix(b1,b2,M)*V;
     gl_PointSize=siz*z*(.75+rnd.w*.95+H*.7)*big;
-    vec3 col=mix(vec3(.55,.09,.01),vec3(1.,.33,.08),smoothstep(.0,.5,H));
-    col=mix(col,vec3(1.,.86,.72),smoothstep(.62,1.25,H));
+    vec3 col=mix(vec3(1.,.60,.38),vec3(.98,.30,.05),smoothstep(.0,.5,H));
+    col=mix(col,vec3(.30,.04,.0),smoothstep(.62,1.2,H));
     c=vec4(col,A*(big>1.5?.045:.88));
   }`;
-  const FS = `precision mediump float;varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.15,d)*c.a;if(a<.004)discard;gl_FragColor=vec4(c.rgb*a,a*.72);}`;
+  const FS = `precision mediump float;varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.15,d)*c.a;if(a<.004)discard;gl_FragColor=vec4(c.rgb*a,a);}`;
   const sh = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return () => {};
@@ -114,8 +114,8 @@ window.Sculpture = function (gl) {
     gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     for (const n in A) { gl.bindBuffer(gl.ARRAY_BUFFER, bufs[n]); gl.enableVertexAttribArray(at[n]); gl.vertexAttribPointer(at[n], A[n], gl.FLOAT, false, 0, 0); }
     gl.uniform1f(U.t, calm ? 2 : time); gl.uniform1f(U.vis, vis); gl.uniform1f(U.morph, morph); gl.uniform1f(U.asp, asp);
-    gl.uniform1f(U.scale, wide ? 0.6 : Math.min(0.46, asp * 0.78)); gl.uniform1f(U.cy, wide ? 0.12 : 0.36);
-    gl.uniform1f(U.siz, dpr * (wide ? H / 860 : 0.8) * 2.0); gl.uniform1f(U.flare, Math.min(1.6, flare));
+    gl.uniform1f(U.scale, wide ? 0.6 : Math.min(0.66, asp * 0.8)); gl.uniform1f(U.cy, wide ? 0.12 : -0.02);
+    gl.uniform1f(U.siz, dpr * (wide ? H / 860 : 0.85) * 2.0); gl.uniform1f(U.flare, Math.min(1.6, flare));
     gl.uniform2f(U.m, mx, my); gl.uniform2f(U.ptr, px, py);
     const n = wide ? N : N * 0.62 | 0;
     gl.uniform1f(U.big, 7); gl.drawArrays(gl.POINTS, 0, n / 3 | 0);

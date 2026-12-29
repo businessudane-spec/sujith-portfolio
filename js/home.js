@@ -39,48 +39,20 @@
     lit = n;
   }
 
-  /* ---------- Showreel opens to full width ---------- */
-  const reel = $('#reel'), film = $('#film'), rv = $('#film video'), rb = $('#film button');
-  function widen() {
-    const r = reel.getBoundingClientRect(), p = calm ? 1 : clamp(-r.top / Math.max(1, r.height - innerHeight) * 1.35 + 0.1);
-    const e = 1 - (1 - p) * (1 - p);
-    film.style.transform = `scale(${0.6 + 0.4 * e})`; film.style.borderRadius = `${(1 - e) * 44}px`;
-  }
-  function hear(on) {
-    rv.muted = !on;
-    if (on) { rv.currentTime = 0; rv.volume = 1; }
-    rv.play().catch(() => {});
-    rb.textContent = on ? 'Mute showreel' : 'Play with sound';
-  }
-  rb.addEventListener('click', () => hear(rv.muted));
-
-  /* videos only run while they are on screen */
-  const vids = $$('video');
-  const eye = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!calm) v.play().catch(() => {}); }
-    else { v.pause(); if (v === rv && !v.muted) hear(false), v.pause(); }
-  }), { rootMargin: '10% 0px' });
-  vids.forEach(v => eye.observe(v));
-  if (calm) vids.forEach(v => { v.controls = true; });
-
-  /* ---------- Pictures drift inside their frames ---------- */
-  const frames = $$('.case .shot img');
-  function drift() {
-    if (calm) return;
-    frames.forEach(i => {
-      const r = i.parentElement.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > innerHeight + 100) return;
-      i.style.transform = `translate3d(0,${((r.top + r.height / 2) / innerHeight - 0.5) * -5}%,0) scale(1.1)`;
-    });
-  }
-
   /* ---------- Dubai time ---------- */
   const clock = $('#clock'), fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const now = () => { clock.textContent = fmt.format(new Date()); }; now(); setInterval(now, 1000);
 
+  /* ---------- Phone menu ---------- */
+  const mb = $('#menu-button'), sheet = $('#sheet');
+  function menu(on) { sheet.hidden = !on; mb.setAttribute('aria-expanded', on); mb.textContent = on ? 'Close' : 'Menu'; document.body.classList.toggle('locked', on); }
+  mb.addEventListener('click', () => menu(sheet.hidden));
+  sheet.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { menu(false); mb.focus(); } });
+  addEventListener('resize', () => { if (innerWidth > 800 && !sheet.hidden) menu(false); });
+
   /* ---------- Hero scenes ---------- */
-  const line = $('#line'), says = [line.textContent, 'WooCommerce, Shopify and Magento stores with a fast checkout, clear offers and stock that stays in step.', 'AI chatbots and n8n workflows that take over the work your team repeats every day.'];
+  const line = $('#line'), says = [line.textContent, 'Online stores with a fast checkout, on WooCommerce, Shopify or Magento.', 'Chatbots and n8n workflows that take over repetitive work.'];
   $$('.scenes button').forEach((b, i, all) => b.addEventListener('click', () => {
     all.forEach(x => x.setAttribute('aria-pressed', x === b)); line.textContent = says[i]; Hero.scene(i);
   }));
@@ -96,7 +68,7 @@
 
   /* ---------- Scroll dial ---------- */
   const dial = $('#dial'), face = $('#dial svg'), name = $('#dial b');
-  const stops = [['home', 'Home'], ['about', 'About'], ['numbers', 'Numbers'], ['reel', 'Reel'], ['portfolio', 'Work'], ['shorts', 'Skills'], ['services', 'Services'], ['process', 'Process'], ['experience', 'Career'], ['faq', 'FAQ'], ['contact', 'Contact']];
+  const stops = [['home', 'Home'], ['about', 'About'], ['numbers', 'Numbers'], ['portfolio', 'Work'], ['services', 'Services'], ['process', 'Process'], ['experience', 'Career'], ['faq', 'FAQ'], ['contact', 'Contact']];
   const NOTCH = 54, DEG = 6;
   face.innerHTML = '<g stroke="currentColor" stroke-width="1.3">' + Array.from({ length: 60 }, (_, i) => `<path d="M0 -${i % 5 ? 45 : 41}V-49" transform="rotate(${i * DEG})"/>`).join('') + '</g><path id="pip" d="M0 -50V-37" stroke="#ff5a1f" stroke-width="3"/>';
   const ring = $('g', face), pip = $('#pip'), max = () => root.scrollHeight - innerHeight;
@@ -136,7 +108,7 @@
   });
 
   let due = false;
-  function all() { due = false; turn(); speak(); widen(); drift(); }
+  function all() { due = false; turn(); speak(); }
   const ask = () => { if (!due) { due = true; requestAnimationFrame(all); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); all();
 
@@ -147,37 +119,8 @@
     try { history.replaceState(null, '', a.hash); } catch (x) {}
   });
 
-  /* ---------- Skill films: drag, swipe, arrows ---------- */
-  const strip = $('#strip');
-  let pull = null, card = 0;
-  strip.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { pull = [e.clientX, strip.scrollLeft]; } });
-  addEventListener('pointermove', e => { if (pull) { strip.classList.add('pull'); strip.scrollLeft = pull[1] - (e.clientX - pull[0]); } });
-  addEventListener('pointerup', () => { if (pull) { pull = null; strip.classList.remove('pull'); } });
-  strip.addEventListener('scroll', () => { const n = Math.round(strip.scrollLeft / 90); if (n !== card) { card = n; Sound.tick(0.6, 0.9); } }, { passive: true });
-  const step = d => strip.scrollBy({ left: d * (strip.firstElementChild.offsetWidth + 20), behavior: calm ? 'auto' : 'smooth' });
-  strip.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
-
-  /* ---------- Services: picture follows the pointer, brief writes itself ---------- */
-  const rows = $$('#rows details'), peek = $('#peek'), pi = $('#peek img');
-  if (!calm && matchMedia('(hover:hover) and (min-width:1000px)').matches) {
-    let x = 0, y = 0, cx = 0, cy = 0, on = false, run = false;
-    const go = () => {
-      cx += (x - cx) * 0.14; cy += (y - cy) * 0.14;
-      peek.style.transform = `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%) rotate(${clamp((x - cx) * 0.03, -7, 7)}deg)`;
-      if (on || Math.abs(x - cx) > 0.5) requestAnimationFrame(go); else run = false;
-    };
-    rows.forEach(d => {
-      const s = $('summary', d);
-      s.addEventListener('pointerenter', e => {
-        pi.src = d.dataset.pic; Sound.tick(0.5, 0.9);
-        if (!on) { cx = x = e.clientX + 200; cy = y = e.clientY; }
-        on = !d.open; peek.classList.toggle('on', on); if (!run) { run = true; go(); }
-      });
-      s.addEventListener('pointermove', e => { x = Math.min(innerWidth - 190, e.clientX + 200); y = e.clientY; });
-      s.addEventListener('pointerleave', () => { on = false; peek.classList.remove('on'); });
-      d.addEventListener('toggle', () => { if (d.open) { on = false; peek.classList.remove('on'); } });
-    });
-  }
+  /* ---------- Services: brief writes itself ---------- */
+  const rows = $$('#rows details');
   const brief = $('#brief'), send = $('#send'), MAIL = 'sujithdeveloper@gmail.com', EMPTY = brief.textContent, picked = new Set();
   let full = '', writing = 0;
   function write(text) {

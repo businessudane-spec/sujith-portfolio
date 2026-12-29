@@ -18,18 +18,18 @@
   float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
   /* slow smoke lit from the middle */
   vec3 smoke(vec2 u,vec2 f,vec3 deep,vec3 lit,vec3 rim){
-    vec2 p=(u-vec2(.5,.42))*vec2(res.x/res.y,1.)-f*.25;
+    vec2 p=(u-vec2(.5,.45))*vec2(res.x/res.y,1.)-f*.25;
     float a=fbm(p*1.7+vec2(t*.05,-t*.035)),b=fbm(p*2.6+a*2.2+vec2(-t*.04,t*.06));
     float d=length(p-m*vec2(.35,-.0));
     float core=smoothstep(.95,.0,d);
-    vec3 c=deep*(.35+b*.9)+lit*pow(core,2.)*(.22+b*b*1.5)*(1.+flare*.5);
-    return c+rim*smoothstep(.45,.85,b)*smoothstep(.25,1.1,d)*.55;}
+    vec3 c=mix(vec3(1.),lit,pow(core,1.5)*(.10+b*.85));
+    return mix(c,rim,smoothstep(.42,.9,b)*smoothstep(.2,1.1,d)*.7);}
   void main(){
     vec2 f=(texture2D(flow,v).rg-.5)*2.;f*=dot(f,f)>.0004?1.:0.;
     float z=1.03+.1*(1.-open)+.12*scr;
     vec2 a=fit(v,z);
     vec2 bu=a-f*.05+m*.008, tu=a-f*.075+m*.016, fu=a-f*.006-m*.010;
-    vec3 bg=texture2D(back,bu).rgb;
+    vec3 bg=mix(texture2D(back,bu).rgb,vec3(1.,.38,.12),.5);
     bg+=vec3(1.,.42,.12)*smoothstep(.55,.0,length((bu-vec2(.5+m.x*.5,.36+m.y*.3))*vec2(1.33,1.)))*(.16+.05*sin(t*.9)+flare*.22);
     float rise=(1.-open)*.2;
     vec2 q=tu-vec2(0.,rise);
@@ -40,20 +40,19 @@
     vec3 fg=texture2D(img,fu).rgb;
     fg*=1.12;
     col=mix(col,fg,M);
+    col*=1.-smoothstep(.62,1.05,v.y)*.3*wide;
     if(from+to>.5){
-      vec3 A1=smoke(v,f,vec3(.10,.018,.0),vec3(.95,.27,.06),vec3(.5,.07,.02));
-      vec3 A2=smoke(v,f,vec3(.012,.022,.06),vec3(.62,.17,.06),vec3(.04,.13,.36));
-      A1=mix(A1,vec3(1.),T);A2=mix(A2,vec3(1.),T);
+      vec3 A1=smoke(v,f,vec3(0.),vec3(1.,.74,.58),vec3(1.,.88,.80));
+      vec3 A2=smoke(v,f,vec3(0.),vec3(1.,.80,.68),vec3(.84,.90,1.));
+      A1=mix(A1,vec3(0.),T);A2=mix(A2,vec3(0.),T);
       vec3 P=from<.5?col:from<1.5?A1:A2, Q=to<.5?col:to<1.5?A1:A2;
       float n=h(floor(v*vec2(90.,56.)))*.22+v.x*.9;
       float k=smoothstep(n-.03,n+.03,cut*1.2);
       float edge=k*(1.-k)*4.;
-      col=mix(P,Q,k)+vec3(1.,.35,.08)*edge*.55;
+      col=mix(mix(P,Q,k),vec3(1.,.35,.08),edge*.7);
     }
     float g=h(v*res+fract(t)*91.)-.5;col+=g*.045;
-    col*=mix(.0,1.,smoothstep(0.,.35,open));
-    float foot=mix(smoothstep(.62,1.05,v.y)*.55,smoothstep(.40,.70,v.y)*.9,1.-wide);
-    col*=1.-foot;
+    col=mix(vec3(1.),col,smoothstep(0.,.3,open));
     gl_FragColor=vec4(col,1.);}`;
   function sh(type, src) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -157,5 +156,5 @@
     requestAnimationFrame(draw);
   }).catch(() => {});
   window.Hero = { enter() { going = true; flare = 1.4; }, flare(v) { flare = Math.max(flare, v); },
-    scene(i) { if (!more || i === to) return; from = to; to = i; cut = 0; flare = 1; } };
+    scene(i) { if (!more || i === to) return; from = to; to = i; cut = 0; flare = 1; hero.classList.toggle('lite', i > 0); } };
 })();

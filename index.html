@@ -8,7 +8,7 @@
 <meta name="description" content="Sujith Balan is a full-stack web developer in India and Dubai with 5+ years building business websites and online stores: WordPress, WooCommerce, Magento, Shopify, Laravel, React, AI chatbots, n8n automation and technical SEO.">
 <meta name="keywords" content="Sujith Balan, Full-Stack Web Developer, Web Developer Dubai, WordPress Developer, WooCommerce, Magento, Shopify, Laravel, React, Next.js, n8n, AI Chatbots, Technical SEO">
 <meta name="author" content="Sujith Balan">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://www.sujithbalan.online/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sujithbalan.online/">
@@ -21,132 +21,103 @@
 <meta name="twitter:image" content="https://www.sujithbalan.online/images/og.jpg">
 <link rel="preload" href="fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/web/hero.jpg" as="image">
-<link rel="stylesheet" href="index.css?v=3">
-<link rel="stylesheet" href="home.css?v=3">
+<link rel="stylesheet" href="index.css?v=4">
+<link rel="stylesheet" href="home.css?v=4">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 <header class="bar">
-<span class="time">Dubai <time id="clock">--:--:--</time></span>
-<nav aria-label="Main"><a href="#about">About</a><a href="#portfolio">Work</a><a href="#services">Services</a><a href="#experience">Career</a><a class="c" href="#contact">Contact</a></nav>
-<button class="snd" id="sound-button" data-sound aria-pressed="true">Sound on</button>
+<span class="time">Dubai <time id="clock">--:--:--</time></span><a class="logo" href="#home">Sujith Balan</a>
+<nav aria-label="Main"><a href="#about">About</a><a href="#portfolio">Work</a><a href="#services">Services</a><a href="#experience">Career</a><a href="#contact">Contact</a></nav>
+<button class="snd" id="sound-button" data-sound aria-pressed="true">Sound on</button><button id="menu-button" aria-expanded="false" aria-controls="sheet">Menu</button>
 </header>
+<div id="sheet" hidden><nav aria-label="Menu"><a href="#about">About</a><a href="#portfolio">Work</a><a href="#services">Services</a><a href="#experience">Career</a><a href="#contact">Contact</a></nav><button class="btn" data-sound aria-pressed="true" style="margin-top:28px">Sound on</button></div>
 <main>
-<section id="home" data-tone="dark" aria-label="Introduction">
+<section id="home" aria-label="Introduction">
 <canvas id="scene" aria-hidden="true"></canvas>
-<h1>Sujith Balan</h1>
 <div class="scenes" role="group" aria-label="Change the scene"><button aria-pressed="true">Websites</button><button aria-pressed="false">Online stores</button><button aria-pressed="false">Automation</button></div>
+<h1>Sujith Balan</h1>
+<div class="foot"><p id="line" aria-live="polite">Full-stack web developer for business websites and online stores.</p><a class="arrow" href="#contact">Start a project<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></a></div>
 <div class="phones" aria-label="Phone numbers"><a href="tel:+916282064109"><span>India</span><b>+91 62820 64109</b></a><a href="tel:+971522148478"><span>UAE</span><b>+971 52 214 8478</b></a><a href="tel:+96879593936"><span>Oman</span><b>+968 7959 3936</b></a></div>
-<div class="foot"><p id="line" aria-live="polite">Full-stack web developer. I build and maintain business websites and online stores, in India and Dubai.</p><a class="arrow" href="#contact">Start a project<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></a></div>
 <div class="gate"><button class="arrow" id="enter-sound">Enter with sound<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></button><button id="enter-quiet">Enter without sound</button></div>
 </section>
 
-<section id="about" class="band wrap" data-tone="light">
-<p id="say">For more than five years I have built the websites, stores and systems that businesses run on, and kept them fast, findable and working long after launch day.</p>
+<section id="about" class="band wrap">
+<p id="say">I build websites and online stores, and keep them fast, findable and working.</p>
 <div class="about">
 <div class="shot" id="me"><img src="images/web/portrait.jpg" alt="Portrait of Sujith Balan in a dark suit and tie" width="784" height="980"><canvas aria-hidden="true"></canvas></div>
 <div class="big">
-<p>I am a full-stack web developer based in India and Dubai. Most of my work is business websites and online stores: WordPress and WooCommerce, Magento and Shopify, and custom systems in PHP, Laravel, React, Next.js and Node.js.</p>
-<p>I look after the whole job. That means the design in the browser, the code behind it, the integrations with your other tools, the hosting it runs on, and the search and analytics set-up that tells you whether it is working.</p>
-<p>More and more of that work is automation. I build AI chatbots, and use n8n and MCP to take over the tasks people repeat every day.</p>
-<p>I have led teams as a co-founder as well as written the code, so I can talk to a business owner in the morning and to the server in the afternoon.</p>
-
+<p>I am a full-stack developer in India and Dubai with more than five years of experience in WordPress, WooCommerce, Shopify, Magento, Laravel and React.</p>
+<p>I take care of the whole job: code, hosting, SEO and support.</p>
 </div></div>
 </section>
 
-<section id="numbers" class="wrap" data-tone="dark" aria-label="In numbers"><div class="grid">
-<div id="aura"><canvas aria-hidden="true"></canvas><div class="mid"><span id="what">Years of experience</span><output id="count">5+</output></div><canvas id="ruler" aria-hidden="true"></canvas></div>
+<section id="numbers" class="wrap" style="padding-bottom:clamp(48px,7vw,110px)" aria-label="In numbers"><div class="grid">
+<div id="aura"><canvas aria-hidden="true"></canvas><div class="mid"><output id="count">5+</output><span id="what">years of experience</span></div><canvas id="ruler" aria-hidden="true"></canvas></div>
 <div id="cards" role="group" aria-label="Choose a number">
-<button data-n="5" aria-pressed="true"><b>Years of experience</b><span><em>Five years and counting: freelance stores, plugin development, and now enterprise web applications in the UAE.</em></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></button>
-<button data-n="40" aria-pressed="false"><b>Projects delivered</b><span><em>Business websites, online stores, plugins, integrations and automations, for clients in India and abroad.</em></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></button>
-<button data-n="20" aria-pressed="false"><b>Business websites built</b><span><em>Company sites built to load quickly, rank well and be simple for the team to update.</em></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></button>
-<button data-n="1000" aria-pressed="false"><b>Stores using plugins I worked on</b><span><em>WordPress plugins and WooCommerce extensions, developed and maintained at Cloudspring for StorePro and WPHero.</em></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></button>
+<button data-n="5" data-what="years of experience" aria-pressed="true">Experience</button><button data-n="40" data-what="projects delivered" aria-pressed="false">Projects</button><button data-n="20" data-what="business websites" aria-pressed="false">Websites</button><button data-n="1000" data-what="stores using plugins I worked on" aria-pressed="false">Plugin users</button>
 </div></div></section>
 
-<section id="reel" data-tone="dark" aria-label="Showreel"><div id="stick"><div id="film"><video data-src="media/showreel.mp4" poster="images/web/hero.jpg" muted loop playsinline preload="none" aria-label="Showreel of the services Sujith offers"></video><button class="btn">Play with sound</button></div></div></section>
-
-<section id="portfolio" class="band wrap" data-tone="light">
-<div class="top"><h2>Work I have done</h2><p class="big">Four roles, and what each one asked of me. The photos are for illustration; the work, dates and numbers are real.</p></div>
-<article class="case"><div class="shot"><img src="images/photos/shop.jpg" alt="A customer paying with her phone at a shop counter" loading="lazy" width="1385" height="864"></div><div class="txt"><div><h3>WooCommerce plugins running in 1,000+ stores</h3><p class="meta">Cloudspring, for StorePro and WPHero. November 2023 to August 2025.</p></div><div><h4>The need</h4><p>Store owners needed features WooCommerce does not have out of the box, and those features had to work on thousands of different set-ups, themes and plugin combinations.</p><h4>What I did</h4><p>I developed WordPress plugins and WooCommerce extensions, built custom features for individual clients, and looked after the products between releases: bug fixes, maintenance and new versions, shipped in agile sprints.</p><h4>What came of it</h4><p>The plugins and extensions went on to be used by more than 1,000 stores, and the client work gave shop teams a smoother store to run.</p><p class="tech">PHP, WordPress, WooCommerce, JavaScript, REST APIs</p></div></div></article>
-<article class="case"><div class="shot"><img src="images/photos/charts.jpg" alt="A monitor showing page speed and bounce rate charts" loading="lazy" width="1385" height="864"></div><div class="txt"><div><h3>Enterprise web applications, built to be found</h3><p class="meta">Guardian One, UAE. September 2025 to present.</p></div><div><h4>The need</h4><p>An enterprise site has to stay stable, load quickly and rank well, all while the business keeps adding to it.</p><h4>What I did</h4><p>I lead web development projects with SEO and performance as part of the brief. That covers building and maintaining the applications, the technical optimisation underneath them, and the search groundwork on every page.</p><h4>What came of it</h4><p>Development and SEO sit with one person, so a page is fast, indexable and measured from the day it goes live.</p><p class="tech">Web development, technical SEO, performance, Search Console, GA4</p></div></div></article>
-<article class="case"><div class="shot"><img src="images/photos/card.jpg" alt="A shopper holding a bank card while using a laptop" loading="lazy" width="1385" height="864"></div><div class="txt"><div><h3>Ten-plus online stores for clients abroad</h3><p class="meta">Freelance. 2022 to October 2023.</p></div><div><h4>The need</h4><p>Each client arrived with a different catalogue, a different platform and a different idea of how selling should work.</p><h4>What I did</h4><p>I worked directly with international clients and delivered complete stores: custom design, back-end logic, and the content system behind them. The platform followed the client, whether that was WordPress, Shopify or Magento.</p><h4>What came of it</h4><p>More than ten stores delivered, and a working knowledge of three commerce platforms that I still use to advise clients on which one to pick.</p><p class="tech">WordPress, WooCommerce, Shopify, Magento, PHP, JavaScript</p></div></div></article>
-<article class="case"><div class="shot"><img src="images/photos/servers.jpg" alt="Server racks with green lights and orange cables" loading="lazy" width="1385" height="864"></div><div class="txt"><div><h3>Magento kept steady in production</h3><p class="meta">Codilar Technologies. 2022.</p></div><div><h4>The need</h4><p>Magento stores are large, busy systems, and a fault costs sales while it lasts.</p><h4>What I did</h4><p>I worked with senior developers to trace Magento-specific issues, tuned performance, and helped deploy sites to production.</p><h4>What came of it</h4><p>It taught me to treat uptime, speed and careful releases as part of development, which is how I still work.</p><p class="tech">Magento, PHP, performance, deployment</p></div></div></article>
+<section id="portfolio" class="band wrap">
+<h2>Work</h2>
+<article class="case"><div class="shot"><canvas data-model="growth" role="img" aria-label="3D model of a web page with rising results"></canvas></div><div><h3>Enterprise websites, built to be found</h3><p class="meta">Guardian One, UAE. September 2025 to present.</p><p class="big">I lead web projects with speed and SEO as part of the build, and look after the sites once they are live.</p></div></article>
+<article class="case"><div class="shot"><canvas data-model="plugin" role="img" aria-label="3D cube of modules, one sliding in and out"></canvas></div><div><h3>Plugins used by 1,000+ stores</h3><p class="meta">Cloudspring. November 2023 to August 2025.</p><p class="big">I developed WordPress plugins and WooCommerce extensions for StorePro and WPHero, and kept them updated.</p></div></article>
+<article class="case"><div class="shot"><canvas data-model="store" role="img" aria-label="3D shop sending parcels out on a belt"></canvas></div><div><h3>Ten-plus online stores</h3><p class="meta">Freelance. 2022 to October 2023.</p><p class="big">I delivered complete stores for international clients on WordPress, Shopify and Magento.</p></div></article>
+<article class="case"><div class="shot"><canvas data-model="rack" role="img" aria-label="3D server racks with working lights"></canvas></div><div><h3>Magento in production</h3><p class="meta">Codilar Technologies. 2022.</p><p class="big">I fixed issues, tuned speed and helped deploy live Magento stores.</p></div></article>
 </section>
 
-<section id="shorts" class="band" data-tone="dark">
-<div class="wrap top"><h2>What I work in</h2><p class="big">Five parts of the stack, and what I do in each.</p></div>
-<div id="strip" tabindex="0" role="region" aria-label="Skills">
-<article><div class="pic"><img src="images/photos/wordpress.jpg" alt="" loading="lazy" width="1385" height="864"></div><h3>WordPress and WooCommerce</h3><p>Custom themes, plugins and checkouts. I write hooks, API connections and extensions that stay out of the way of your other plugins.</p></article>
-<article><div class="pic"><img src="images/photos/desk.jpg" alt="" loading="lazy" width="1385" height="864"></div><h3>React and Next.js</h3><p>Dashboards, single-page apps and user flows, built from components your next feature can reuse.</p></article>
-<article><div class="pic"><img src="images/photos/code.jpg" alt="" loading="lazy" width="1385" height="864"></div><h3>PHP and Laravel</h3><p>The server side: custom routing, secure database structures and the APIs everything else depends on.</p></article>
-<article><div class="pic"><img src="images/photos/circuit.jpg" alt="" loading="lazy" width="1385" height="864"></div><h3>AI and automation</h3><p>Chatbots, OpenAI integrations and n8n workflows that take over repetitive back-office work.</p></article>
-<article><div class="pic"><img src="images/photos/network.jpg" alt="" loading="lazy" width="1385" height="864"></div><h3>Hosting and cloud</h3><p>Domains, Linux servers and cloud deployment. I am now preparing for the AWS Developer Associate exam.</p></article>
-</div>
-</section>
-
-<section id="services" class="band wrap" data-tone="light">
-<h2>What I can do for you</h2>
+<section id="services" class="band wrap">
+<h2>Services</h2>
 <div class="serv"><div id="rows">
-<details data-pic="images/photos/desk.jpg"><summary><span>Business websites</span></summary><div class="in2"><p>I build company websites from first plan to launch: fast on a phone, secure, and simple for your team to update. After launch I can keep them running.</p><ul><li>Design turned into clean, responsive pages</li><li>A content system your team can use alone</li><li>Contact forms, bookings and lead capture</li><li>Updates, backups and fixes after launch</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button></div></div></details>
-<details data-pic="images/photos/wordpress.jpg"><summary><span>WordPress</span></summary><div class="in2"><p>Themes and plugins written for the job, without stacking page builders on top of each other. The site stays light and the editor stays easy.</p><ul><li>Custom themes and block-editor layouts</li><li>Plugins, hooks and REST API integrations</li><li>Headless WordPress with React or Next.js</li><li>Migration, clean-up and security hardening</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="wordpress/">More on WordPress</a></div></div></details>
-<details data-pic="images/photos/shop.jpg"><summary><span>WooCommerce</span></summary><div class="in2"><p>Stores that check out quickly and sell the way you want to sell. I have built extensions used by more than 1,000 stores.</p><ul><li>Faster checkout and cart pages</li><li>Buy X Get Y, tiered and bundle pricing</li><li>Stock and order synchronisation</li><li>Custom extensions when no plugin fits</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="wordpress/">More on WooCommerce</a></div></div></details>
-<details data-pic="images/photos/card.jpg"><summary><span>Magento and Shopify</span></summary><div class="in2"><p>I set up, customise and maintain stores on both platforms, and help you choose between them when you are starting out.</p><ul><li>Store set-up and theme customisation</li><li>App and extension integration</li><li>Performance tuning and issue fixing</li><li>Deployment to production</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button></div></div></details>
-<details data-pic="images/photos/code.jpg"><summary><span>React and Next.js</span></summary><div class="in2"><p>Interfaces with real logic behind them: dashboards, portals and single-page apps, with Node.js where the project needs its own server.</p><ul><li>Dashboards and customer portals</li><li>Server-rendered pages for speed and SEO</li><li>Reusable component libraries</li><li>Tailwind styling that stays consistent</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="react/">More on React and Next.js</a></div></div></details>
-<details data-pic="images/photos/wordpress.jpg"><summary><span>Laravel and PHP</span></summary><div class="in2"><p>Back ends that hold the business rules, the data and the admin area, structured so another developer can pick them up later.</p><ul><li>Custom admin panels and portals</li><li>Database design and migrations</li><li>Job queues and scheduled tasks</li><li>User roles and permissions</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="laravel/">More on Laravel and PHP</a></div></div></details>
-<details data-pic="images/photos/network.jpg"><summary><span>APIs and integrations</span></summary><div class="in2"><p>I connect the systems you already pay for, so orders, leads and stock move between them without copying and pasting.</p><ul><li>Documented REST APIs</li><li>Payment, shipping and messaging services</li><li>CRM and lead-management links</li><li>Webhooks and error handling</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button></div></div></details>
-<details data-pic="images/photos/circuit.jpg"><summary><span>AI chatbots</span></summary><div class="in2"><p>Assistants that answer from your own content and hand over to a person when they should.</p><ul><li>Website and support chatbots</li><li>Answers drawn from your documents</li><li>Semantic search across your content</li><li>OpenAI and MCP integrations</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="ai-automation/">More on AI chatbots</a></div></div></details>
-<details data-pic="images/photos/circuit.jpg"><summary><span>Workflow automation</span></summary><div class="in2"><p>The repetitive part of the day, handed to n8n. I map the steps with you first, then build, test and document the flow.</p><ul><li>n8n workflows and webhooks</li><li>Alerts, reports and client updates</li><li>File and data synchronisation</li><li>Lead capture through to follow-up</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="ai-automation/">More on Workflow automation</a></div></div></details>
-<details data-pic="images/photos/charts.jpg"><summary><span>Technical SEO</span></summary><div class="in2"><p>I fix what stops Google from reading and ranking your pages, then set up tracking so you can see the change.</p><ul><li>Speed and Core Web Vitals audits</li><li>Schema markup and clean page structure</li><li>Indexing and crawl fixes</li><li>Search Console and GA4 tracking</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="technical-seo/">More on Technical SEO</a></div></div></details>
-<details data-pic="images/photos/servers.jpg"><summary><span>Hosting, domains and cloud</span></summary><div class="in2"><p>Domains, Linux servers and cloud hosting set up properly, moved without drama, and watched afterwards.</p><ul><li>Domain, DNS and email set-up</li><li>Linux server configuration</li><li>Site migration</li><li>Cloud implementation and backups</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="aws-cloud/">More on cloud hosting</a></div></div></details>
-<details data-pic="images/photos/network.jpg"><summary><span>IT support</span></summary><div class="in2"><p>Troubleshooting for the sites, email and systems you already run, explained in plain language.</p><ul><li>Website and server problems</li><li>Email and domain issues</li><li>Google and third-party account set-up</li><li>Ongoing maintenance</li></ul><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button></div></div></details>
+<details><summary><span>Business websites</span></summary><div class="in2"><p>Fast, secure company websites that your own team can update.</p><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button></div></div></details>
+<details><summary><span>WordPress and WooCommerce</span></summary><div class="in2"><p>Custom themes, plugins and quicker checkouts.</p><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="wordpress/">Read more<span class="skipx"> about WordPress and WooCommerce</span></a></div></div></details>
+<details><summary><span>Shopify and Magento</span></summary><div class="in2"><p>Stores set up, customised and maintained on either platform.</p><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button></div></div></details>
+<details><summary><span>Laravel and React apps</span></summary><div class="in2"><p>Dashboards, portals and APIs built for your business.</p><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="laravel/">Read more<span class="skipx"> about Laravel and React apps</span></a></div></div></details>
+<details><summary><span>AI chatbots and automation</span></summary><div class="in2"><p>Chatbots and n8n workflows that take over repetitive work.</p><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="ai-automation/">Read more<span class="skipx"> about AI chatbots and automation</span></a></div></div></details>
+<details><summary><span>Technical SEO</span></summary><div class="in2"><p>Speed, structure and tracking with Search Console and GA4.</p><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="technical-seo/">Read more<span class="skipx"> about Technical SEO</span></a></div></div></details>
+<details><summary><span>Hosting and cloud</span></summary><div class="in2"><p>Domains, Linux servers, migration and backups.</p><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button><a href="aws-cloud/">Read more<span class="skipx"> about Hosting and cloud</span></a></div></div></details>
+<details><summary><span>IT support</span></summary><div class="in2"><p>Help with websites, email and systems you already run.</p><div class="acts"><button class="btn pick" aria-pressed="false">Add to your brief</button></div></div></details>
 </div>
-<aside class="slip"><h3>Your brief</h3><pre id="brief" aria-live="polite">Open a service and add it. Your message to me writes itself here.</pre><div class="acts"><a class="btn solid" id="send" href="mailto:sujithdeveloper@gmail.com">Email this brief</a><button class="btn" id="copy-brief">Copy</button></div></aside>
+<aside class="slip"><h3>Your brief</h3><pre id="brief" aria-live="polite">Add a service and your message writes itself.</pre><div class="acts"><a class="btn solid" id="send" href="mailto:sujithdeveloper@gmail.com">Email this brief</a><button class="btn" id="copy-brief">Copy</button></div></aside>
 </div>
-<div id="peek" aria-hidden="true"><img src="images/photos/desk.jpg" alt=""></div>
 </section>
 
-<section id="process" class="band wrap" data-tone="light">
-<h2>How a project runs</h2>
-<ol><li><h3>Understand</h3><p>We talk about what the site has to achieve: orders, bookings, enquiries or trust. I look at what you have now and what is getting in the way.</p></li>
-<li><h3>Plan</h3><p>You get a clear list of features, a timeline and a budget before any code is written, and my advice on which platform suits you.</p></li>
-<li><h3>Build</h3><p>I build in stages and show you working pages as they are ready. Speed, SEO and security are part of the build, not a last step.</p></li>
-<li><h3>Launch and care</h3><p>I handle hosting, domain and tracking, then stay on for updates, fixes and the next round of improvements.</p></li></ol>
+<section id="process" class="band wrap">
+<h2>How it works</h2>
+<ol><li><h3>Talk</h3><p>You tell me what the site has to achieve.</p></li><li><h3>Plan</h3><p>You get features, a timeline and a budget.</p></li><li><h3>Build</h3><p>You see working pages as they are ready.</p></li><li><h3>Launch</h3><p>I put it live and stay on for support.</p></li></ol>
 </section>
 
-<section id="experience" class="band wrap" data-tone="light">
-<h2>My career, month by month</h2>
+<section id="experience" class="band wrap">
+<h2>Career</h2>
 <output id="month" for="scrub">Today</output>
 <div id="tracks" aria-hidden="true"></div>
 <input id="scrub" type="range" aria-label="Drag through the months">
 <div id="years" aria-hidden="true"></div>
 <div id="jobs">
-<article data-from="2025-09"><h3>Guardian One</h3><p class="role">Web developer and SEO specialist, UAE. September 2025 to present.</p><ul><li>Lead web development projects with a focus on SEO and performance.</li><li>Put technical optimisation and SEO best practice in place.</li><li>Develop and maintain enterprise-level web applications.</li><li>Choose and work with modern technologies that let the systems grow.</li></ul></article>
-<article data-from="2023-11" data-to="2025-08"><h3>Cloudspring</h3><p class="role">PHP and web developer for StorePro and WPHero. November 2023 to August 2025.</p><ul><li>Developed WordPress plugins and WooCommerce extensions used by 1,000+ stores.</li><li>Delivered custom features that improved client sites.</li><li>Handled fixes, maintenance and new releases in agile sprints.</li></ul></article>
-<article data-from="2022-01" data-to="2023-10"><h3>Freelance</h3><p class="role">CMS developer. 2022 to October 2023.</p><ul><li>Delivered 10+ online stores with custom design and back-end logic.</li><li>Worked with international clients on tailored CMS builds.</li><li>Specialised in PHP, JavaScript, WordPress, Shopify and Magento.</li></ul></article>
-<article data-from="2022-01" data-to="2022-12"><h3>Codilar Technologies</h3><p class="role">Magento developer. 2022.</p><ul><li>Solved Magento-specific issues with senior developers.</li><li>Kept stores available and tuned their performance.</li><li>Helped deploy Magento sites to production.</li></ul></article>
-<article data-from="2023-01"><h3><a href="https://www.shootside.in/" target="_blank" rel="noopener">Shootside</a></h3><p class="role">Co-founder, since 2023.</p><ul><li>Set up the technical side of the company and gained hands-on leadership experience.</li></ul></article>
+<article data-from="2025-09"><h3>Guardian One</h3><p class="role">Web developer and SEO specialist, UAE</p><p>Leading web projects, technical SEO and enterprise web applications.</p></article>
+<article data-from="2023-11" data-to="2025-08"><h3>Cloudspring</h3><p class="role">PHP and web developer</p><p>WordPress plugins and WooCommerce extensions for StorePro and WPHero.</p></article>
+<article data-from="2022-01" data-to="2023-10"><h3>Freelance</h3><p class="role">CMS developer</p><p>10+ online stores for international clients.</p></article>
+<article data-from="2022-01" data-to="2022-12"><h3>Codilar Technologies</h3><p class="role">Magento developer</p><p>Magento fixes, performance and deployment.</p></article>
+<article data-from="2023-01"><h3><a href="https://www.shootside.in/" target="_blank" rel="noopener">Shootside</a></h3><p class="role">Co-founder</p><p>Technical set-up and leadership.</p></article>
 </div>
-<div class="kit">
-<div><h3>Build</h3><ul><li>WordPress, WooCommerce</li><li>Magento, Shopify</li><li>PHP, Laravel</li><li>React, Next.js</li><li>Node.js, Tailwind</li><li>REST APIs</li></ul></div>
-<div><h3>Run</h3><ul><li>Linux servers</li><li>Hosting and domains</li><li>Cloudways, Hostinger, GoDaddy</li><li>Firebase, Supabase</li><li>GitHub</li><li>IT support</li></ul></div>
-<div><h3>Grow</h3><ul><li>Technical SEO</li><li>Search Console, GA4</li><li>Chatbots, n8n, MCP</li><li>Meta Ads, Meta Pixel</li><li>Lead management, CRM</li><li>AI video, Illustrator</li></ul></div>
-<div><h3>Learning now</h3><ul><li>AWS Cloud Practitioner <small>completed</small></li><li>AWS Developer Associate <small>preparing</small></li><li>AWS</li><li>DevOps</li><li>Docker</li><li>Linux</li></ul></div>
-</div>
+<dl class="kit">
+<div><dt>Build</dt><dd>WordPress, WooCommerce, Shopify, Magento, PHP, Laravel, React, Next.js, Node.js</dd></div>
+<div><dt>Automate and grow</dt><dd>n8n, MCP, AI chatbots, REST APIs, Search Console, GA4, Meta Ads</dd></div>
+<div><dt>Learning now</dt><dd>AWS Developer Associate, DevOps, Docker, Linux</dd></div>
+</dl>
 </section>
 
-<section id="faq" class="wrap" style="padding-bottom:clamp(88px,12vw,200px)" data-tone="light"><div class="faq">
-<h2>Before you write</h2>
+<section id="faq" class="wrap" style="padding-bottom:clamp(88px,12vw,200px)"><div class="faq">
+<h2>Questions</h2>
 <div>
-<details name="faq" open><summary>What kind of projects do you take on?</summary><p>Business websites and online stores, from a new build to a rescue. I also take on Laravel and React applications, API integrations, chatbots and automation, hosting, technical SEO and ongoing support.</p></details>
-<details name="faq"><summary>WordPress, Shopify or Magento: which one should I use?</summary><p>It depends on who will run the store and how unusual your rules are. Shopify is quick to run day to day. WooCommerce gives you more control and works well alongside content. Magento suits large, complex catalogues. I work with all three, so I can recommend the one that fits.</p></details>
-<details name="faq"><summary>How does workflow automation work?</summary><p>I connect your website and back end to the tools you already use through n8n, OpenAI, scheduled jobs and webhooks. File syncing, alerts, client updates and data entry then happen without anyone doing them by hand.</p></details>
-<details name="faq"><summary>What is your approach to technical SEO?</summary><p>I start with a speed and indexing audit, clean up page structure, add the right schema markup, and rework layouts that hold rankings back. Search Console and GA4 show whether it worked.</p></details>
-<details name="faq"><summary>Can you fix or take over an existing site?</summary><p>Yes. I start by checking the code, plugins, hosting and backups, tell you what I find, and agree the order of work with you before changing anything.</p></details>
-<details name="faq"><summary>How do we get started?</summary><p>Write to sujithdeveloper@gmail.com with a few lines about the project, or use the brief above. We will map out features, timeline and budget together.</p></details>
+<details name="faq" open><summary>WordPress, Shopify or Magento?</summary><p>Shopify is the easiest to run. WooCommerce gives you more control. Magento suits large catalogues. I work with all three and will recommend one.</p></details>
+<details name="faq"><summary>Can you fix my existing site?</summary><p>Yes. I check it first, tell you what I find, and agree the work with you before changing anything.</p></details>
+<details name="faq"><summary>How do we start?</summary><p>Call or email me with a few lines about your project.</p></details>
 </div></div></section>
 </main>
-<footer id="contact" data-tone="dark">
-<h2>Tell me what you need built</h2>
+<footer id="contact">
+<h2>Let’s build your website</h2>
+<div class="city"><canvas data-model="city" role="img" aria-label="Moving 3D model of the Dubai skyline"></canvas></div>
 <div><div class="reach">
 <button id="copy-mail"><b>sujithdeveloper@gmail.com</b><span id="mail-note">Click to copy</span></button>
 <div class="tri"><a href="tel:+916282064109"><b>+91 62820 64109</b><span>India</span></a>
@@ -154,14 +125,15 @@
 <a href="tel:+96879593936"><b>+968 7959 3936</b><span>Oman</span></a>
 </div>
 <a href="https://www.linkedin.com/in/sujith-balan2001/" target="_blank" rel="noopener"><b>LinkedIn</b><span>sujith-balan2001</span></a></div>
-<nav aria-label="Footer"><a href="#portfolio">Work</a><a href="#services">Services</a><a href="#experience">Career</a><a href="aws-cloud/">AWS cloud</a><a href="technical-seo/">Technical SEO</a><a href="glossary/">Glossary</a><span>© 2026 Sujith Balan</span></nav></div>
+<nav aria-label="Footer"><a href="wordpress/">WordPress</a><a href="react/">React</a><a href="laravel/">Laravel</a><a href="ai-automation/">Automation</a><a href="technical-seo/">SEO</a><a href="aws-cloud/">Cloud</a><a href="glossary/">Glossary</a><span>© 2026 Sujith Balan</span></nav></div>
 </footer>
 <div id="dial" role="slider" tabindex="0" aria-label="Scroll the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="-52 -52 104 104" aria-hidden="true"></svg><b>Home</b></div>
-<script src="js/sound.js?v=3"></script>
-<script src="js/sculpture.js?v=3"></script>
-<script src="js/hero.js?v=3"></script>
-<script src="js/home.js?v=3"></script>
-<script src="js/numbers.js?v=3"></script>
-<script src="js/portrait.js?v=3"></script>
+<script src="js/sound.js?v=4"></script>
+<script src="js/sculpture.js?v=4"></script>
+<script src="js/hero.js?v=4"></script>
+<script src="js/home.js?v=4"></script>
+<script src="js/numbers.js?v=4"></script>
+<script src="js/portrait.js?v=4"></script>
+<script src="js/models.js?v=4"></script>
 </body>
 </html>
