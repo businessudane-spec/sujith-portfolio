@@ -1,5 +1,5 @@
 /* Hero, scene 1: three layers (background, name, figure) in one WebGL picture.
-   Scenes 2 and 3 are live particle sculptures: a shopping bag taking orders and a brain firing signals.
+   The other scenes are live particle sculptures (js/sculpture.js) that you can push, click and spin.
    The name sits behind the portrait. Moving the pointer pushes the picture like liquid. */
 (function () {
   const hero = document.getElementById('home'), cv = document.getElementById('scene');
@@ -114,7 +114,13 @@
     }
     ptr = [x, y];
   }, { passive: true });
-  hero.addEventListener('click', e => { if (to && !e.target.closest('button,a')) { flare = 1.6; Sound.thock(0.8); } });
+  /* drag to spin the sculpture; let go and it coasts */
+  const tint = i => i ? 2 - i % 2 : 0;
+  let spin = 0, coast = 0, grab = null, moved = 0;
+  hero.addEventListener('pointerdown', e => { if (to && e.button === 0 && !e.target.closest('button,a')) { grab = e.clientX; moved = 0; } });
+  addEventListener('pointermove', e => { if (grab === null) return; const d = e.clientX - grab; grab = e.clientX; moved += Math.abs(d); spin += d * 0.009; coast = d * 0.5; }, { passive: true });
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { grab = null; }));
+  hero.addEventListener('click', e => { if (to && moved < 6 && !e.target.closest('button,a')) { flare = 1.6; Sound.thock(0.8); } });
   function size() {
     W = cv.clientWidth; H = cv.clientHeight;
     const r = Math.min(devicePixelRatio || 1, 1.75);
@@ -138,6 +144,7 @@
       sx += (mx - sx) * Math.min(1, dt * 4); sy += (my - sy) * Math.min(1, dt * 4);
       open += ((going ? 1 : 0.32) - open) * Math.min(1, dt * (going ? 2.6 : 1.5));
       flare *= Math.exp(-dt * 4); cut = calm ? 1 : Math.min(1, cut + dt / 1.1);
+      if (grab === null) { spin += coast * dt; coast *= Math.exp(-dt * 1.8); }
       const f = Math.exp(-dt * 3.4);
       for (let i = 0; i < GW * GH; i++) {
         const x = (vel[i * 2] = Math.max(-1, Math.min(1, vel[i * 2] * f))), y = (vel[i * 2 + 1] = Math.max(-1, Math.min(1, vel[i * 2 + 1] * f)));
@@ -149,9 +156,9 @@
       gl.uniform2f(u.res, W, H); gl.uniform2f(u.m, sx, sy);
       gl.uniform1f(u.t, calm ? 0 : now / 1000 % 1000); gl.uniform1f(u.open, open);
       gl.uniform1f(u.scr, Math.min(1, scrollY / H)); gl.uniform1f(u.wide, W / H > 1.1 ? 1 : 0); gl.uniform1f(u.flare, flare);
-      gl.uniform1f(u.from, from); gl.uniform1f(u.to, to); gl.uniform1f(u.cut, cut);
+      gl.uniform1f(u.from, tint(from)); gl.uniform1f(u.to, tint(to)); gl.uniform1f(u.cut, cut);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      sculpt(dt, now / 1000 % 1000, to, cut, W, H, cv.height / H, sx, sy, ptr, flare);
+      sculpt(dt, now / 1000 % 1000, to, cut, W, H, cv.height / H, sx, sy, ptr, flare, spin);
       requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);

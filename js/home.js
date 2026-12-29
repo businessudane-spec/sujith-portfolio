@@ -46,9 +46,11 @@
   addEventListener('resize', () => { if (innerWidth > 800 && !sheet.hidden) menu(false); });
 
   /* ---------- Hero scenes ---------- */
-  const line = $('#line'), says = [line.textContent, 'Online stores with a fast checkout, on WooCommerce, Shopify or Magento.', 'Chatbots and n8n workflows that take over repetitive work.'];
+  const line = $('#line'), says = [line.textContent, 'Online stores with a fast checkout, on WooCommerce, Shopify or Magento.', 'Chatbots and n8n workflows that take over repetitive work.',
+    'Hosting and Linux servers, set up and looked after.', 'Domains, DNS and email, connected and working.', 'Websites and apps on AWS, with backups and room to grow.', 'Technical SEO, so people find you on Google.'];
   $$('.scenes button').forEach((b, i, all) => b.addEventListener('click', () => {
     all.forEach(x => x.setAttribute('aria-pressed', x === b)); line.textContent = says[i]; Hero.scene(i);
+    const row = b.parentNode; if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
   }));
 
   /* ---------- Headlines rise word by word ---------- */
