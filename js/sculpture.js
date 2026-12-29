@@ -1,5 +1,5 @@
-/* 24,000 particles that morph between six live shapes:
-   1 shopping bag, 2 brain, 3 server rack, 4 globe of domains, 5 cloud, 6 magnifier. */
+/* 24,000 particles that morph between seven live shapes:
+   1 shopping bag, 2 brain, 3 server rack, 4 globe of domains, 5 cloud, 6 magnifier, 7 containers. */
 window.Sculpture = function (gl) {
   const N = 24000, R = Math.random, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* w is the heat of a point; 1 to 1.5 marks a part that moves by itself, 2 marks a travelling spark */
@@ -33,13 +33,17 @@ window.Sculpture = function (gl) {
       ang=sin(t*.33)*.45;tilt=-.16;turn=.8;
       if(!fly)p*=1.+.012*sin(t*1.3+p.x*3.);
       if(fly){float up=step(.5,rnd.y),g=mix(1.-f,f,up);p.y=mix(-1.02,-.30,g);hot=mix(.95,.35,up);al=smoothstep(0.,.15,f)*(1.-smoothstep(.85,1.,f));}
+    }else if(k>6.5){ /* containers: the last one is lowered into place */
+      ang=.30+sin(t*.33)*.30;tilt=-.34;turn=.8;
+      if(live){float g=smoothstep(-.5,.7,sin(t*.8));p.y+=.62*g;heat=.62+.3*g;}
+      if(fly){p.y+=f*1.5;al=smoothstep(0.,.15,f)*(1.-smoothstep(.6,1.,f))*.8;}
     }else{ /* magnifier: bars climb inside the lens */
       ang=sin(t*.45)*.45;tilt=-.08;turn=.8;
       if(live){float g=.55+.45*smoothstep(-.6,.8,sin(t*.9-P.x*2.2));p.y=-.30+(p.y+.30)*g;heat=.45+(p.y+.30)*.75;}
       if(fly){p.y+=f*1.1;p.x+=f*.25;al=smoothstep(0.,.15,f)*(1.-smoothstep(.5,1.,f))*.9;}
     }
     if(fly){heat=hot+.4*rnd.y;n=vec3(0.);}
-    p*=k<2.5||k>5.5?1.:k<3.5?.80:k<4.5?.95:.86;
+    p*=k>6.5?.98:k<2.5||k>5.5?1.:k<3.5?.80:k<4.5?.95:.86;
     ang+=m.x*turn+spin;p.xz=rot(ang)*p.xz;n.xz=rot(ang)*n.xz;
     tilt+=m.y*.55;p.yz=rot(tilt)*p.yz;n.yz=rot(tilt)*n.yz;
     float face=length(n)>.1?smoothstep(-.35,.75,n.z):1.;
@@ -147,6 +151,14 @@ window.Sculpture = function (gl) {
       if (k < 0.40) { const a = R() * 6.283, e = R() * 6.283, q = 0.062, w = rr + Math.cos(e) * q; return [cx + Math.cos(a) * w, cy + Math.sin(a) * w, Math.sin(e) * q * 1.5, 0.75, [Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e), Math.sin(e)]]; }
       if (k < 0.56) { const l = 0.87 + R() * 0.72, e = R() * 6.283, q = l > 0.98 ? 0.095 : 0.05, c = Math.cos(e) * q; return [cx + (l + c) * 0.7071, cy - (l - c) * 0.7071, Math.sin(e) * q, 0.95, [Math.cos(e) * 0.7, Math.cos(e) * 0.7, Math.sin(e)]]; }
       const i = R() * 4 | 0, h = [0.15, 0.25, 0.36, 0.48][i], e = box(cx - 0.42 + i * 0.28, -0.30 + h, 0, 0.095, h, 0.095, R() < 0.5); return [e[0], e[1], e[2], 1.2, e[3]];
+    },
+    /* stacked containers */
+    7() {
+      const k = R(), a = 0.44, b = 0.205, c = 0.24, C = [[-0.46, -0.62], [0.46, -0.62], [-0.46, -0.20], [0.46, -0.20], [-0.46, 0.22], [0.46, 0.22]], i = R() * 6 | 0, q = C[i], top = i === 5;
+      if (k < 0.05) return [S1() * 0.85, -0.5 + R() * 0.3, S1() * 0.22, 2];
+      if (k < 0.45) { const e = box(q[0], q[1], 0, a, b, c, true); return [e[0], e[1], e[2], top ? 1.2 : 0.9, e[3]]; }
+      if (k < 0.82) { const s = R() < 0.72 ? 1 : -1; return [q[0] - a + (0.5 + (R() * 11 | 0)) / 11 * 2 * a + S1() * 0.007, q[1] + S1() * b * 0.86, s * c, top ? 1.2 : 0.55, [0, 0, s]]; }
+      const e = box(q[0], q[1], 0, a, b, c); return [e[0], e[1], e[2], top ? 1.2 : 0.2, e[3]];
     }
   };
   let belt, beltInk;

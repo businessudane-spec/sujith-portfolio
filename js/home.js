@@ -47,9 +47,9 @@
 
   /* ---------- Hero scenes ---------- */
   const line = $('#line'), says = [line.textContent, 'Online stores with a fast checkout, on WooCommerce, Shopify or Magento.', 'Chatbots and n8n workflows that take over repetitive work.',
-    'Hosting and Linux servers, set up and looked after.', 'Domains, DNS and email, connected and working.', 'Websites and apps on AWS, with backups and room to grow.', 'Technical SEO, so people find you on Google.'];
+    'Hosting and Linux servers, set up and looked after.', 'Domains, DNS and email, connected and working.', 'Websites and apps on AWS, with backups and room to grow.', 'Technical SEO, so people find you on Google.', 'Docker containers, so an app runs the same everywhere.'];
   $$('.scenes button').forEach((b, i, all) => b.addEventListener('click', () => {
-    all.forEach(x => x.setAttribute('aria-pressed', x === b)); line.textContent = says[i]; Hero.scene(i);
+    all.forEach(x => x.setAttribute('aria-pressed', x === b)); const k = +b.dataset.scene; line.textContent = says[k]; Hero.scene(k);
     const row = b.parentNode; if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
   }));
 
