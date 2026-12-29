@@ -71,7 +71,7 @@
     frames.forEach(i => {
       const r = i.parentElement.getBoundingClientRect();
       if (r.bottom < -100 || r.top > innerHeight + 100) return;
-      i.style.transform = `translate3d(0,${((r.top + r.height / 2) / innerHeight - 0.5) * -11}%,0) scale(1.24)`;
+      i.style.transform = `translate3d(0,${((r.top + r.height / 2) / innerHeight - 0.5) * -5}%,0) scale(1.1)`;
     });
   }
 
@@ -155,7 +155,6 @@
   addEventListener('pointerup', () => { if (pull) { pull = null; strip.classList.remove('pull'); } });
   strip.addEventListener('scroll', () => { const n = Math.round(strip.scrollLeft / 90); if (n !== card) { card = n; Sound.tick(0.6, 0.9); } }, { passive: true });
   const step = d => strip.scrollBy({ left: d * (strip.firstElementChild.offsetWidth + 20), behavior: calm ? 'auto' : 'smooth' });
-  $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
   strip.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
 
   /* ---------- Services: picture follows the pointer, brief writes itself ---------- */
