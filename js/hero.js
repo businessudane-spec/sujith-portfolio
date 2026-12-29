@@ -133,6 +133,7 @@
     new IntersectionObserver(e => { const s = seen; seen = e[0].isIntersecting; if (seen && !s) { prev = performance.now(); requestAnimationFrame(draw); } }).observe(hero);
     function draw(now) {
       if (!seen) return;
+      if (document.documentElement.classList.contains('intro')) { prev = now; requestAnimationFrame(draw); return; }
       const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
       sx += (mx - sx) * Math.min(1, dt * 4); sy += (my - sy) * Math.min(1, dt * 4);
       open += ((going ? 1 : 0.32) - open) * Math.min(1, dt * (going ? 2.6 : 1.5));

@@ -13,15 +13,9 @@
     Hero.enter();
     if (loud === true) { if (!Sound.on) Sound.set(true); setTimeout(() => Sound.sweep(), 60); }
     if (loud === false) Sound.set(false);
-    try { sessionStorage.setItem('seen', '1'); } catch (e) {}
   }
-  $('#enter-sound').addEventListener('click', () => enter(true));
-  $('#enter-quiet').addEventListener('click', () => enter(false));
-  $('#home').addEventListener('click', e => { if (!inside && !e.target.closest('button,a')) enter(true); });
-  ['wheel', 'touchmove', 'scroll'].forEach(t => addEventListener(t, () => enter(), { passive: true, once: true }));
-  addEventListener('keydown', e => { if (!inside && e.key !== 'Tab' && !e.target.closest('button,a')) enter(true); });
-  let again = false; try { again = sessionStorage.getItem('seen'); } catch (e) {}
-  if (calm || again || scrollY > 10) enter();
+  if (Intro.active) addEventListener('introdone', e => setTimeout(() => enter(e.detail), 0), { once: true });
+  else enter();
 
   /* ---------- Statement: words light up, one tick each ---------- */
   const say = $('#say');
@@ -83,7 +77,7 @@
     for (const [id] of stops) if ($('#' + id).getBoundingClientRect().top < innerHeight * 0.5) now = id;
     if (p > 0.995) now = 'contact';
     if (now !== here) {
-      if (here) Sound.thock(0.7);
+      if (here) Sound.whoop();
       here = now; name.textContent = stops.find(s => s[0] === now)[1];
       dial.setAttribute('aria-valuetext', name.textContent);
       $$('.bar nav a').forEach(a => a.classList.toggle('here', a.hash === '#' + now));
@@ -127,7 +121,7 @@
     clearInterval(writing);
     if (calm) { brief.textContent = text; return; }
     const old = brief.textContent; let i = 0; while (i < text.length && old[i] === text[i]) i++;
-    writing = setInterval(() => { i += 2; brief.textContent = text.slice(0, i); if (i % 4 < 2) Sound.tick(0.3, 1.2); if (i >= text.length) clearInterval(writing); }, 16);
+    writing = setInterval(() => { i += 2; brief.textContent = text.slice(0, i); if (i >= text.length) clearInterval(writing); }, 16);
   }
   rows.forEach(d => {
     const b = $('.pick', d), n = $('summary span', d).textContent;
@@ -175,7 +169,7 @@
     const live = span.map(s => m >= s[0] && m <= s[1]);
     jobs.forEach((j, i) => j.classList.toggle('live', live[i]));
     $$('[data-i]', tracks).forEach(t => t.classList.toggle('live', live[t.dataset.i]));
-    const key = live.join(); if (was && key !== was) Sound.thock(0.9); was = key;
+    const key = live.join(); if (was && key !== was) Sound.whoop(); was = key;
   }
   scrub.addEventListener('input', () => { show(); Sound.tick(0.7, 0.75 + scrub.value / NOW * 0.5); });
   show();

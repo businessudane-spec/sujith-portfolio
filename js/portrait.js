@@ -13,7 +13,6 @@
     new ResizeObserver(size).observe(box); size();
     const at = e => { const r = box.getBoundingClientRect(); tx = (e.clientX - r.left) / W; ty = (e.clientY - r.top) / H; if (mx < -1 || open < 0.02) { mx = tx; my = ty; } want = 1; };
     box.addEventListener('pointermove', at); box.addEventListener('pointerdown', at);
-    box.addEventListener('pointerenter', () => Sound.thock(0.5));
     box.addEventListener('pointerleave', () => { want = 0; });
     let prev = 0;
     function draw(now) {

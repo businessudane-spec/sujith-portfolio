@@ -74,7 +74,7 @@
     if (drag === null) { off += (26 + spin) * dt; spin *= Math.exp(-dt * 2.2); }
     heat *= Math.exp(-dt * 1.5);
     const k = Math.round(off / 13);
-    if (k !== notch) { notch = k; if (Math.abs(spin) > 40 || drag !== null) Sound.tick(0.4, 1.1); }
+    if (k !== notch) { notch = k; if (drag !== null) Sound.tick(0.4, 1.1); }
     if (val !== goal) {
       const p = Math.min(1, (now - start) / 1300), e = 1 - Math.pow(1 - p, 4);
       val = p === 1 ? goal : from + (goal - from) * e; say(val);
